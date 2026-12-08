@@ -241,11 +241,10 @@ export default function BakeryOpenClassHubPage() {
                       type="button"
                       onClick={() => handleCopyUrl(branch)}
                       title={fullUrl}
-                      className={`px-3.5 py-3 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                        isCopied
+                      className={`px-3.5 py-3 rounded-xl border text-xs sm:text-sm font-bold transition-all cursor-pointer ${isCopied
                           ? "bg-emerald-600 text-white border-emerald-600"
                           : "bg-white hover:bg-slate-50 text-slate-700 border-slate-300"
-                      }`}
+                        }`}
                     >
                       {isCopied ? "✅ 주소 복사됨!" : "🔗 고유 주소 복사"}
                     </button>
