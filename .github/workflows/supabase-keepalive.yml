@@ -1,0 +1,32 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Run every 3 days at 00:00 UTC (09:00 KST) to prevent Supabase free-tier 7-day auto-pause
+    - cron: '0 0 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          URL="${SUPABASE_URL:-https://qmjqissvuuzqkdrogozo.supabase.co}"
+          KEY="${SUPABASE_ANON_KEY:-sb_publishable_tlICyWW5XZUD6mt8n6lCqA_u8upDZtk}"
+
+          HTTP_CODE=$(curl -sS -o /tmp/supabase_response.txt -w "%{http_code}" \
+            "${URL}/rest/v1/rankings?select=id&limit=1" \
+            -H "apikey: ${KEY}" \
+            -H "Authorization: Bearer ${KEY}")
+
+          echo "Supabase PostgREST response status: ${HTTP_CODE}"
+          if [ "${HTTP_CODE}" -lt 200 ] || [ "${HTTP_CODE}" -ge 300 ]; then
+            echo "Keep-alive query failed:"
+            cat /tmp/supabase_response.txt
+            exit 1
+          fi
+          echo "Supabase keep-alive ping succeeded at $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
