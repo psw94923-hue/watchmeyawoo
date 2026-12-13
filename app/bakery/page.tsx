@@ -165,6 +165,13 @@ export default function BakeryOpenClassHubPage() {
                 <span>🤖</span>
                 <span>본사 AI 젬스(Gems) 바로가기</span>
               </a>
+              <a
+                href="/bakery-model/index.html"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-[#ffe65c] hover:bg-[#ffdc2e] text-[#341e15] font-extrabold text-sm shadow-md transition-all"
+              >
+                <span>📊</span>
+                <span>수업 모델 인포그래픽 보기</span>
+              </a>
               <Link
                 href="/"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-black/25 hover:bg-black/35 text-white font-bold text-xs text-center transition-all"
