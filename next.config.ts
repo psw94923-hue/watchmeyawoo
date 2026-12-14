@@ -1,7 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return [
+      {
+        source: "/fractal",
+        destination: "/fractal/index.html",
+      },
+      {
+        source: "/fractal/",
+        destination: "/fractal/index.html",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

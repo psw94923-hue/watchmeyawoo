@@ -174,8 +174,16 @@ export default function AppCard({ app, onOpenApp }: AppCardProps) {
     </div>
   );
 
-  // Link vs Internal action
+  // Link vs Internal action (use plain <a> for static HTML pages & rewrites)
   if (app.href && !app.internalAppId) {
+    const isStaticHtml = app.href.endsWith('.html') || app.href === '/fractal';
+    if (isStaticHtml) {
+      return (
+        <a href={app.href} className="block h-full">
+          {CardInner}
+        </a>
+      );
+    }
     return (
       <Link href={app.href} className="block h-full">
         {CardInner}

@@ -103,6 +103,20 @@ export const MATH_APPS: MathApp[] = [
   // 중학교 2학년 (Grade 2)
   // --------------------------------------------------------------------------
   {
+    id: 'fractal-poster',
+    title: '프랙탈 인터랙티브 포스터 (시어핀스키 피라미드)',
+    category: 'grade2',
+    gradeText: '중2 수학 · 동아리 전시',
+    unitText: '도형의 닮음 · 자기닮음 프랙탈',
+    description: '시어핀스키 피라미드 3D 모델을 직접 돌려보고, 코흐 눈송이·프랙탈 나무·맨델브로 집합의 1→2→3→4단계 변화와 자연 속 프랙탈을 포스터 그대로 체험해보세요!',
+    emoji: '💎',
+    href: '/fractal',
+    tags: ['시어핀스키 피라미드', '3D 회전', '프랙탈 포스터', '세원쌤의 보석함'],
+    isNew: true,
+    isFeatured: true,
+    auroraTheme: 'sky',
+  },
+  {
     id: 'parallel',
     title: '삼각형에서 평행선과 선분 길이의 비',
     category: 'grade2',

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>프랙탈 · 작은 규칙이 만드는 무한한 세계 | 여수문수중학교 세원쌤의 보석함</title>
+  <meta name="description" content="시어핀스키 피라미드 3D 모델과 코흐 눈송이·프랙탈 나무·맨델브로 집합·자연 속 프랙탈을 직접 돌려보고 클릭하며 탐구하는 인터랙티브 수학 포스터입니다.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="프랙탈 · 작은 규칙이 만드는 무한한 세계 | 세원쌤의 보석함">
+  <meta property="og:description" content="시어핀스키 피라미드를 직접 돌려보고 1→2→3→4단계 프랙탈 도형을 체험해보세요! 여수문수중학교 수학 탐구 동아리 전시 포스터">
+  <meta property="og:image" content="https://watchmeyawoo.com/fractal/assets/nature-snowflake.jpg">
+
+  <!-- Fonts: Pretendard Variable -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+
+  <!-- Three.js (r128) + OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Preload crisp nature photography -->
+  <link rel="preload" as="image" href="/fractal/assets/nature-fern.jpg">
+  <link rel="preload" as="image" href="/fractal/assets/nature-romanesco.jpg">
+  <link rel="preload" as="image" href="/fractal/assets/nature-snowflake.jpg">
+  <link rel="preload" as="image" href="/fractal/assets/nature-lightning.jpg">
+
+  <link rel="stylesheet" href="/fractal/style.css">
+</head>
+<body>
+  <!-- ===== TOP UTILITY BAR (Hidden on Print) ===== -->
+  <nav class="topbar" aria-label="프랙탈 포스터 제어 도구">
+    <div class="topbar-left">
+      <a class="tb-home" href="/">← 수학 실험실</a>
+      <div class="topbar-title">✦ 프랙탈 인터랙티브 포스터 · 여수문수중학교 세원쌤의 보석함 (A판형 1414×2000)</div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="tb-btn hide-sm" id="btnResetView" title="3D 피라미드와 도형을 인쇄용 기본 상태로 되돌립니다">인쇄 각도 초기화</button>
+      <button type="button" class="tb-btn" id="btnMobileMode" aria-pressed="false">모바일 카드 보기</button>
+      <button type="button" class="tb-btn hide-sm" id="btnZoom" aria-pressed="false">원본 크기</button>
+      <button type="button" class="tb-btn primary" id="btnPrint">포스터 PDF · 인쇄</button>
+    </div>
+  </nav>
+
+  <!-- ===== SCALED A-SERIES POSTER STAGE ===== -->
+  <main class="stage-outer">
+    <div class="scale-shell" id="scaleShell">
+      <article class="poster-page" id="posterPage">
+
+        <!-- Subtle decorative crystal geometry background -->
+        <svg class="poster-bg-facets" viewBox="0 0 1414 2000" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgRayA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="bgRayB" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 440,0 160,340 0,210" fill="url(#bgRayA)"/>
+          <polygon points="1414,0 990,0 1250,360 1414,220" fill="url(#bgRayB)"/>
+          <polygon points="707,230 1050,790 364,790" fill="none" stroke="#93c5fd" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="707" cy="540" r="290" fill="none" stroke="#bfdbfe" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 8"/>
+        </svg>
+
+        <!-- ===== 1. HEADER ===== -->
+        <header class="poster-header">
+          <!-- Top-Left: QR Code + Main Catchphrase -->
+          <div class="header-left">
+            <div class="qr-card">
+              <div class="qr-frame">
+                <img src="/fractal/assets/qr-fractal.svg" alt="watchmeyawoo.com/fractal QR 코드">
+              </div>
+              <div class="qr-info">
+                <span class="qr-pill">SCAN · INTERACTIVE</span>
+                <p class="qr-cta">QR을 찍어 직접<br>돌려보세요!</p>
+                <span class="qr-url">watchmeyawoo.com/fractal</span>
+              </div>
+            </div>
+            <div class="catchphrase-box">
+              <p class="catchphrase-main">작은 규칙이 만드는 무한한 세계</p>
+              <p class="catchphrase-sub">SIMPLE · REPEAT · INFINITE</p>
+            </div>
+          </div>
+
+          <!-- Center: Title -->
+          <div class="header-center">
+            <p class="header-kicker">무한한 질문이 만드는 더 깊은 세계 · 닮음으로 읽는 수학</p>
+            <div class="main-title-wrap">
+              <h1 class="main-title">프랙탈</h1>
+            </div>
+            <p class="header-subtitle">SIERPINSKI FRACTAL · SIMILARITY &amp; SELF-SIMILARITY</p>
+          </div>
+
+          <!-- Top-Right: Math Philosophy Quote -->
+          <div class="header-right">
+            <p class="quote-ko">수학은<br>세상을 다른 눈으로<br>보는 힘입니다.</p>
+            <div class="quote-divider" aria-hidden="true"></div>
+            <p class="quote-en">MATHEMATICS<br>OPENS A NEW WAY<br>OF SEEING<br>THE WORLD.</p>
+          </div>
+        </header>
+
+        <!-- ===== 2. HERO SECTION (2D Steps | 3D Pyramid | Concept) ===== -->
+        <section class="hero-section" aria-label="시어핀스키 피라미드와 프랙탈 개념">
+          <!-- 2A. Left: 2D Sierpinski Triangle Steps -->
+          <aside class="glass-panel steps-panel">
+            <div class="panel-mini-head">
+              <span class="panel-mini-title">시어핀스키 삼각형 단계</span>
+              <span class="sync-hint screen-only">클릭 시 3D 연동</span>
+            </div>
+
+            <div class="step-list" id="sierpinski2DList">
+              <button type="button" class="step-row" data-level="0">
+                <div>
+                  <span class="step-label">정삼각형</span>
+                  <span class="step-sub-count">1개 (3⁰)</span>
+                </div>
+                <div class="step-svg-wrap" id="s2d-0"></div>
+              </button>
+
+              <div class="step-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2 V12 M4.5 9 L8 13 L11.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <button type="button" class="step-row" data-level="1">
+                <div>
+                  <span class="step-label">1단계</span>
+                  <span class="step-sub-count">3개 (3¹)</span>
+                </div>
+                <div class="step-svg-wrap" id="s2d-1"></div>
+              </button>
+
+              <div class="step-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2 V12 M4.5 9 L8 13 L11.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <button type="button" class="step-row" data-level="2">
+                <div>
+                  <span class="step-label">2단계</span>
+                  <span class="step-sub-count">9개 (3²)</span>
+                </div>
+                <div class="step-svg-wrap" id="s2d-2"></div>
+              </button>
+
+              <div class="step-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2 V12 M4.5 9 L8 13 L11.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+
+              <button type="button" class="step-row active" data-level="3">
+                <div>
+                  <span class="step-label">3단계</span>
+                  <span class="step-sub-count">27개 (3³)</span>
+                </div>
+                <div class="step-svg-wrap" id="s2d-3"></div>
+              </button>
+
+              <div class="step-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2 V12 M4.5 9 L8 13 L11.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+
+            <p class="steps-footer-note">반복,<br>그리고 무한으로 ...</p>
+          </aside>
+
+          <!-- 2B. Center: Interactive 3D Sierpinski Pyramid -->
+          <div class="pyramid-stage" id="pyramidStage">
+            <div class="pyramid-badge-top screen-only">
+              <span>↻ 드래그해서 3D 회전 · 확대</span>
+            </div>
+
+            <div class="pyramid-callout">
+              <p>무한히 반복되는<br>닮음의 아름다움,<br>수학이 보여주는<br>또 하나의 세계</p>
+            </div>
+
+            <div class="pyramid-canvas-wrap" id="pyramidCanvasWrap" aria-label="3D 인터랙티브 시어핀스키 피라미드 모델"></div>
+            <img class="pyramid-print-snapshot" id="pyramidPrintImg" alt="시어핀스키 피라미드 3D 입체 모델">
+
+            <!-- Screen-only interactive 3D controls -->
+            <div class="pyramid-hud screen-only">
+              <div class="pyramid-stats-pill" id="pyramidStats">
+                <span>시어핀스키 피라미드 <strong>3단계</strong></span>
+                <span>·</span>
+                <span>정사면체 <strong>64개</strong> (4³)</span>
+                <span>·</span>
+                <span>닮음비 <strong>1 : 1/8</strong></span>
+              </div>
+              <div class="pyramid-controls" role="group" aria-label="3D 피라미드 단계 및 도구">
+                <button type="button" class="p-lv-btn" data-p-lv="0">0단계</button>
+                <button type="button" class="p-lv-btn" data-p-lv="1">1단계</button>
+                <button type="button" class="p-lv-btn" data-p-lv="2">2단계</button>
+                <button type="button" class="p-lv-btn active" data-p-lv="3">3단계</button>
+                <button type="button" class="p-lv-btn" data-p-lv="4">4단계</button>
+                <span class="p-sep" aria-hidden="true"></span>
+                <button type="button" class="p-icon-btn" id="btnTreeGlow" aria-pressed="false">✨ 트리 조명</button>
+                <button type="button" class="p-icon-btn active" id="btnAutoRotate" aria-pressed="true">↻ 회전</button>
+                <button type="button" class="p-icon-btn" id="btnExpand3D">⤢ 크게 보기</button>
+              </div>
+            </div>
+
+            <!-- Translucent exhibition pedestal -->
+            <div class="pyramid-pedestal">
+              <div class="pedestal-top-glow"></div>
+              <div class="pedestal-body">
+                <span class="pedestal-text">FRACTAL</span>
+                <span class="pedestal-dot"></span>
+                <span class="pedestal-text">A BIGGER WORLD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2C. Right: 프랙탈이란? -->
+          <aside class="glass-panel concept-panel">
+            <div>
+              <h2 class="concept-title">프랙탈이란?</h2>
+              <p class="concept-desc">
+                작은 부분이 전체와 닮은 모양을 반복하는 도형으로,
+                <strong>일정한 닮음비</strong>를 유지하며 축소·확대되는
+                <strong>자기닮음 구조</strong>입니다.
+              </p>
+            </div>
+
+            <div class="concept-diagram-box" id="conceptDiagramBox" title="클릭해서 닮음비 1:2 부분을 강조해보세요">
+              <div class="concept-ratio-callout">닮음비 (1:2)의<br>반복</div>
+              <div id="conceptDiagramSvg" style="width:244px;height:212px;"></div>
+            </div>
+
+            <div>
+              <p class="concept-foot">
+                큰 삼각형 안에 작은 삼각형들이 <strong>1/2 크기</strong>로 축소되며 채워지는 닮음 도형입니다.
+              </p>
+              <div class="concept-ratio-chips">
+                <div class="ratio-chip"><span>길이비</span>1 : 1/2</div>
+                <div class="ratio-chip"><span>넓이비</span>1 : 1/4</div>
+                <div class="ratio-chip"><span>부피비(3D)</span>1 : 1/8</div>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ===== 3. GEOMETRIC EXAMPLES (SWAPPED DIRECTLY BELOW PYRAMID!) ===== -->
+        <section class="geo-section" aria-label="또 다른 프랙탈과 닮음 도형의 예시">
+          <div class="section-head">
+            <div class="section-line"></div>
+            <div class="section-title-group">
+              <h2 class="section-title">또 다른 프랙탈과 닮음 도형의 예시</h2>
+              <span class="section-interactive-pill screen-only">도형을 클릭하면 1→2→3→4단계로 변해요!</span>
+            </div>
+            <div class="section-line right"></div>
+          </div>
+
+          <div class="geo-grid">
+            <!-- Card 1: Mandelbrot Set -->
+            <article class="geo-card" data-geo="mandelbrot">
+              <div class="geo-card-top">
+                <h3 class="geo-card-title">맨델브로 집합</h3>
+                <button type="button" class="card-expand-btn screen-only" data-expand-geo="mandelbrot" title="크게 보기">⤢</button>
+              </div>
+              <div class="geo-visual-box" data-cycle-geo="mandelbrot" title="클릭하여 1→2→3→4단계 확대">
+                <canvas id="canvasMandelbrot" width="320" height="240"></canvas>
+                <span class="geo-stage-badge" id="badge-mandelbrot">1단계 · 전체</span>
+                <span class="geo-metric-badge" id="metric-mandelbrot">배율 1×</span>
+              </div>
+              <div class="geo-steps-bar screen-only">
+                <div class="geo-step-pills" data-pills="mandelbrot">
+                  <button type="button" class="g-step-btn active" data-step="1">1</button>
+                  <button type="button" class="g-step-btn" data-step="2">2</button>
+                  <button type="button" class="g-step-btn" data-step="3">3</button>
+                  <button type="button" class="g-step-btn" data-step="4">4</button>
+                </div>
+                <span class="geo-click-hint">클릭해서 확대 →</span>
+              </div>
+              <p class="geo-desc">무한히 반복되는 복잡한 경계 속에 전체와 닮은 모습이 숨어 있는 아름다운 프랙탈입니다.</p>
+            </article>
+
+            <!-- Card 2: Koch Snowflake -->
+            <article class="geo-card" data-geo="koch">
+              <div class="geo-card-top">
+                <h3 class="geo-card-title">코흐 눈송이</h3>
+                <button type="button" class="card-expand-btn screen-only" data-expand-geo="koch" title="크게 보기">⤢</button>
+              </div>
+              <div class="geo-visual-box" data-cycle-geo="koch" title="클릭하여 1→2→3→4단계 변화">
+                <div id="svgKoch" style="width:100%;height:100%;"></div>
+                <span class="geo-stage-badge" id="badge-koch">3단계</span>
+                <span class="geo-metric-badge" id="metric-koch">변 48개 · 둘레 16/9배</span>
+              </div>
+              <div class="geo-steps-bar screen-only">
+                <div class="geo-step-pills" data-pills="koch">
+                  <button type="button" class="g-step-btn" data-step="1">1</button>
+                  <button type="button" class="g-step-btn" data-step="2">2</button>
+                  <button type="button" class="g-step-btn active" data-step="3">3</button>
+                  <button type="button" class="g-step-btn" data-step="4">4</button>
+                </div>
+                <span class="geo-click-hint">클릭해서 분할 →</span>
+              </div>
+              <p class="geo-desc">각 변의 가운데에 1/3 크기의 삼각형을 반복해 붙여 만들어지는 대표적인 프랙탈 도형입니다.</p>
+            </article>
+
+            <!-- Card 3: Fractal Tree -->
+            <article class="geo-card" data-geo="tree">
+              <div class="geo-card-top">
+                <h3 class="geo-card-title">프랙탈 나무</h3>
+                <button type="button" class="card-expand-btn screen-only" data-expand-geo="tree" title="크게 보기">⤢</button>
+              </div>
+              <div class="geo-visual-box" data-cycle-geo="tree" title="클릭하여 1→2→3→4단계 변화">
+                <div id="svgTree" style="width:100%;height:100%;"></div>
+                <span class="geo-stage-badge" id="badge-tree">4단계</span>
+                <span class="geo-metric-badge" id="metric-tree">가지 127개</span>
+              </div>
+              <div class="geo-steps-bar screen-only">
+                <div class="geo-step-pills" data-pills="tree">
+                  <button type="button" class="g-step-btn" data-step="1">1</button>
+                  <button type="button" class="g-step-btn" data-step="2">2</button>
+                  <button type="button" class="g-step-btn" data-step="3">3</button>
+                  <button type="button" class="g-step-btn active" data-step="4">4</button>
+                </div>
+                <span class="geo-click-hint">클릭해서 성장 →</span>
+              </div>
+              <p class="geo-desc">하나의 줄기가 일정한 각도와 비율로 반복 갈라지며 완성되는 자기닮음 구조입니다.</p>
+            </article>
+
+            <!-- Card 4: Similarity Scaling -->
+            <article class="geo-card" data-geo="scaling">
+              <div class="geo-card-top">
+                <h3 class="geo-card-title">닮음 도형의 축소·확대</h3>
+                <button type="button" class="card-expand-btn screen-only" data-expand-geo="scaling" title="크게 보기">⤢</button>
+              </div>
+              <div class="geo-visual-box" data-cycle-geo="scaling" title="클릭하여 1→2→3→4단계 변화">
+                <div id="svgScaling" style="width:100%;height:100%;"></div>
+                <span class="geo-stage-badge" id="badge-scaling">4단계</span>
+                <span class="geo-metric-badge" id="metric-scaling">닮음비 1 : 2 : 4 : 8</span>
+              </div>
+              <div class="geo-steps-bar screen-only">
+                <div class="geo-step-pills" data-pills="scaling">
+                  <button type="button" class="g-step-btn" data-step="1">1</button>
+                  <button type="button" class="g-step-btn" data-step="2">2</button>
+                  <button type="button" class="g-step-btn" data-step="3">3</button>
+                  <button type="button" class="g-step-btn active" data-step="4">4</button>
+                </div>
+                <span class="geo-click-hint">클릭해서 확대 →</span>
+              </div>
+              <p class="geo-desc">일정한 닮음비로 크기가 변해도 대응각과 모양이 그대로 유지되는 닮음의 원리입니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== 4. NATURE FRACTALS (SWAPPED BELOW GEOMETRIC EXAMPLES!) ===== -->
+        <section class="nature-section" aria-label="닮음과 프랙탈이 만나는 자연">
+          <div class="section-head">
+            <div class="section-line"></div>
+            <div class="section-title-group">
+              <h2 class="section-title">닮음과 프랙탈이 만나는 자연</h2>
+              <span class="section-interactive-pill screen-only">사진을 누르면 자연 속 닮음 규칙이 열려요</span>
+            </div>
+            <div class="section-line right"></div>
+          </div>
+
+          <div class="nature-grid">
+            <button type="button" class="nature-card" data-nature="fern">
+              <img src="/fractal/assets/nature-fern.jpg" alt="고사리 잎 프랙탈 사진">
+              <span class="nature-tap-badge screen-only">닮음 팁 +</span>
+              <div class="nature-overlay">
+                <h3 class="nature-title">고사리 잎</h3>
+                <p class="nature-desc">전체와 부분이 닮은 모양이 반복되며 자라는 프랙탈 구조입니다.</p>
+              </div>
+            </button>
+
+            <button type="button" class="nature-card" data-nature="romanesco">
+              <img src="/fractal/assets/nature-romanesco.jpg" alt="로마네스코 브로콜리 프랙탈 사진">
+              <span class="nature-tap-badge screen-only">닮음 팁 +</span>
+              <div class="nature-overlay">
+                <h3 class="nature-title">로마네스코 브로콜리</h3>
+                <p class="nature-desc">작은 부분이 전체와 같은 모양을 반복하는 대표적인 프랙탈입니다.</p>
+              </div>
+            </button>
+
+            <button type="button" class="nature-card" data-nature="snowflake">
+              <img src="/fractal/assets/nature-snowflake.jpg" alt="눈송이 프랙탈 결정 사진">
+              <span class="nature-tap-badge screen-only">닮음 팁 +</span>
+              <div class="nature-overlay">
+                <h3 class="nature-title">눈송이</h3>
+                <p class="nature-desc">가지가 같은 패턴으로 반복되는 아름다운 프랙탈 구조입니다.</p>
+              </div>
+            </button>
+
+            <button type="button" class="nature-card" data-nature="lightning">
+              <img src="/fractal/assets/nature-lightning.jpg" alt="번개 프랙탈 방전 사진">
+              <span class="nature-tap-badge screen-only">닮음 팁 +</span>
+              <div class="nature-overlay">
+                <h3 class="nature-title">번개</h3>
+                <p class="nature-desc">큰 줄기에서 작은 가지로 뻗어가는 자기닮음 구조입니다.</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- ===== 5. FOOTER ===== -->
+        <footer class="poster-footer">
+          <div class="footer-left">
+            <div class="footer-heading-row">
+              <h2 class="footer-title">수학 탐구 동아리와 함께해요</h2>
+              <span class="school-badge">여수문수중학교</span>
+            </div>
+            <p class="footer-sub">
+              <span class="footer-gem" aria-hidden="true">✦</span>
+              <span>세원쌤의 보석함</span>
+            </p>
+          </div>
+
+          <div class="footer-pillars">
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+                  <circle cx="12.5" cy="12.5" r="7.5" stroke="#1d4ed8" stroke-width="2.5"/>
+                  <path d="M18.2 18.2 L24 24" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M10 12.5 H15 M12.5 10 V15" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="pillar-text">
+                <strong>탐구하고</strong>
+                <span>닮음 속 규칙 발견</span>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+                  <path d="M14 4 C9.5 4 7 7.4 7 11.2 C7 14 8.8 15.8 10 17.5 C10.5 18.2 10.7 19 10.7 19.8 H17.3 C17.3 19 17.5 18.2 18 17.5 C19.2 15.8 21 14 21 11.2 C21 7.4 18.5 4 14 4 Z" stroke="#1d4ed8" stroke-width="2.3" stroke-linejoin="round"/>
+                  <path d="M11 23 H17 M12.2 25.5 H15.8" stroke="#0284c7" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M14 8.5 V13.5 M11.5 11 H16.5" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="pillar-text">
+                <strong>함께하고</strong>
+                <span>함께 성장하는 탐구</span>
+              </div>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+                  <polygon points="14,4 24,22.5 4,22.5" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round"/>
+                  <polygon points="14,13.2 19,22.5 9,22.5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="pillar-text">
+                <strong>만들어가요</strong>
+                <span>더 넓은 수학의 가능성</span>
+              </div>
+            </div>
+          </div>
+        </footer>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ===== EXPANDED INTERACTIVE MODAL (Screen Only) ===== -->
+  <div class="modal-backdrop" id="exploreModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h3 id="modalTitle">인터랙티브 탐구</h3>
+          <p id="modalSubtitle">단계를 클릭하거나 드래그하여 직접 탐구해보세요.</p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-stage" id="modalStage"></div>
+        <div class="modal-controls" id="modalControls"></div>
+        <div class="modal-math-note" id="modalMathNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/fractal/app.js"></script>
+</body>
+</html>
