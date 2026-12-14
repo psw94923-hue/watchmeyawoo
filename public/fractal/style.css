@@ -537,9 +537,9 @@ body.actual-size {
   border-radius: 26px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.88) 0%, rgba(219, 234, 254, 0.42) 48%, rgba(191, 219, 254, 0.14) 76%, transparent 100%);
-  border: 1.5px solid rgba(147, 197, 253, 0.45);
-  box-shadow: inset 0 0 60px rgba(255, 255, 255, 0.75);
+    radial-gradient(circle at 50% 44%, rgba(219, 234, 254, 0.52) 0%, rgba(191, 219, 254, 0.28) 52%, rgba(147, 197, 253, 0.14) 82%, transparent 100%);
+  border: 1.5px solid rgba(147, 197, 253, 0.5);
+  box-shadow: inset 0 0 42px rgba(255, 255, 255, 0.45);
 }
 
 .pyramid-callout {
@@ -581,7 +581,7 @@ body.actual-size {
 
 .pyramid-canvas-wrap {
   position: absolute;
-  inset: 0 0 74px 0;
+  inset: 0 0 112px 0;
   z-index: 2;
   cursor: grab;
   touch-action: none;
@@ -600,9 +600,9 @@ body.actual-size {
 .pyramid-print-snapshot {
   display: none;
   position: absolute;
-  inset: 0 0 74px 0;
+  inset: 0 0 112px 0;
   width: 100%;
-  height: calc(100% - 74px);
+  height: calc(100% - 112px);
   object-fit: contain;
   z-index: 3;
   pointer-events: none;
@@ -1637,6 +1637,8 @@ body.mobile-reader .footer-pillars {
 
   .pyramid-print-snapshot.ready {
     display: block !important;
+    inset: 12px 0 68px 0 !important;
+    height: calc(100% - 80px) !important;
   }
 
   .step-row.active {

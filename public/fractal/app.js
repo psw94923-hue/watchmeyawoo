@@ -221,25 +221,25 @@
   var isAutoRotate = true;
 
   var CRYSTAL_COLORS = [
-    new THREE.Color(0x38bdf8), // icy cyan
-    new THREE.Color(0x60a5fa), // crystal sky
-    new THREE.Color(0x2563eb), // cobalt blue
-    new THREE.Color(0x818cf8), // crystal periwinkle
-    new THREE.Color(0x22d3ee), // bright aqua
-    new THREE.Color(0x1d4ed8), // royal blue
-    new THREE.Color(0x6366f1), // soft violet
-    new THREE.Color(0x93c5fd)  // frosted ice
+    new THREE.Color(0x0284c7), // deep cyan-cerulean
+    new THREE.Color(0x1d4ed8), // rich royal cobalt
+    new THREE.Color(0x0891b2), // jewel teal-cyan
+    new THREE.Color(0x4f46e5), // crystal indigo-violet
+    new THREE.Color(0x1e3a8a), // deep sapphire
+    new THREE.Color(0x0ea5e9), // vivid sky crystal
+    new THREE.Color(0x6366f1), // amethyst periwinkle
+    new THREE.Color(0x2563eb)  // vivid blue
   ];
 
   var TREE_GLOW_COLORS = [
-    new THREE.Color(0x22d3ee), // aurora cyan
-    new THREE.Color(0x34d399), // emerald pine-crystal
-    new THREE.Color(0x38bdf8), // electric sky
-    new THREE.Color(0xa78bfa), // jewel violet
-    new THREE.Color(0x60a5fa), // luminous blue
-    new THREE.Color(0xfde047), // warm starlight gold accent
-    new THREE.Color(0x2dd4bf), // teal crystal
-    new THREE.Color(0x818cf8)  // indigo glow
+    new THREE.Color(0x0891b2), // deep aurora cyan
+    new THREE.Color(0x059669), // rich emerald pine
+    new THREE.Color(0x0284c7), // vivid ocean sky
+    new THREE.Color(0x6d28d9), // deep jewel violet
+    new THREE.Color(0x1d4ed8), // luminous cobalt
+    new THREE.Color(0x0d9488), // jewel teal
+    new THREE.Color(0x4f46e5), // indigo glow
+    new THREE.Color(0x0ea5e9)  // bright cyan accent
   ];
 
   function createGlowTexture() {
@@ -344,8 +344,16 @@
       faces.forEach(function (f, fi) {
         var cIdx = (idx * 3 + fi * 2) % palette.length;
         tmpColor.copy(palette[cIdx]);
-        // Brighten near apex and slightly cool-shift facets
-        tmpColor.lerp(new THREE.Color(0xe0f2fe), hRatio * 0.24 + (fi === 0 ? 0.08 : 0));
+        // Give each face distinct crystalline facet contrast (shadow / mid / highlight) without washing out
+        if (fi === 0) {
+          tmpColor.lerp(new THREE.Color(0x38bdf8), 0.16 + hRatio * 0.12);
+        } else if (fi === 1) {
+          tmpColor.lerp(new THREE.Color(0x1e1b4b), 0.14);
+        } else if (fi === 2) {
+          tmpColor.lerp(new THREE.Color(0x6366f1), 0.12);
+        } else {
+          tmpColor.lerp(new THREE.Color(0x0f172a), 0.25);
+        }
         pushFace(f[0], f[1], f[2], center, tmpColor);
       });
 
@@ -367,12 +375,11 @@
     var mat = new THREE.MeshPhongMaterial({
       vertexColors: true,
       flatShading: true,
-      shininess: treeGlowMode ? 140 : 105,
-      specular: new THREE.Color(treeGlowMode ? 0xfef08a : 0xe0f2fe),
-      emissive: new THREE.Color(treeGlowMode ? 0x0ea5e9 : 0x1e3a8a),
-      emissiveIntensity: treeGlowMode ? 0.24 : 0.08,
-      transparent: true,
-      opacity: 0.94
+      shininess: treeGlowMode ? 72 : 46,
+      specular: new THREE.Color(treeGlowMode ? 0x7dd3fc : 0x60a5fa),
+      emissive: new THREE.Color(treeGlowMode ? 0x0c4a6e : 0x0f172a),
+      emissiveIntensity: treeGlowMode ? 0.22 : 0.08,
+      transparent: false
     });
 
     var mesh = new THREE.Mesh(geom, mat);
@@ -381,9 +388,9 @@
     var edgeGeom = new THREE.BufferGeometry();
     edgeGeom.setAttribute("position", new THREE.Float32BufferAttribute(edgePositions, 3));
     var edgeMat = new THREE.LineBasicMaterial({
-      color: treeGlowMode ? 0xe0f2fe : 0xf0f9ff,
+      color: treeGlowMode ? 0xbae6fd : 0x0f2554,
       transparent: true,
-      opacity: level >= 4 ? 0.42 : 0.68
+      opacity: level >= 4 ? 0.42 : 0.62
     });
     var edges = new THREE.LineSegments(edgeGeom, edgeMat);
     group.add(edges);
@@ -426,8 +433,8 @@
     var width = container.clientWidth || 680;
     var height = container.clientHeight || 540;
 
-    var camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
-    var defaultCamPos = new THREE.Vector3(0.35, 1.38, 6.25);
+    var camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    var defaultCamPos = new THREE.Vector3(0.45, 1.48, 7.15);
     camera.position.copy(defaultCamPos);
 
     var renderer = new THREE.WebGLRenderer({
@@ -437,33 +444,32 @@
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
-    renderer.outputEncoding = THREE.sRGBEncoding;
 
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
-    // Rich icy studio lighting
-    var hemi = new THREE.HemisphereLight(0xf0f9ff, 0x1e3a8a, 0.95);
+    // Balanced crisp studio lighting (high contrast, zero washout)
+    var hemi = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.58);
     scene.add(hemi);
 
-    var keyLight = new THREE.DirectionalLight(0xffffff, 1.05);
-    keyLight.position.set(5, 8, 6);
+    var keyLight = new THREE.DirectionalLight(0xffffff, 0.78);
+    keyLight.position.set(5.5, 7.5, 6.0);
     scene.add(keyLight);
 
-    var rimLight = new THREE.DirectionalLight(0x38bdf8, 0.75);
-    rimLight.position.set(-6, 3, -5);
+    var rimLight = new THREE.DirectionalLight(0x38bdf8, 0.48);
+    rimLight.position.set(-6.0, 2.5, -4.5);
     scene.add(rimLight);
 
-    var fillLight = new THREE.PointLight(0x818cf8, 0.55, 20);
-    fillLight.position.set(0, -3, 4);
+    var fillLight = new THREE.DirectionalLight(0x6366f1, 0.32);
+    fillLight.position.set(-3.5, -2.5, 4.5);
     scene.add(fillLight);
 
     var controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.enablePan = false;
-    controls.minDistance = 3.2;
-    controls.maxDistance = 10.5;
+    controls.minDistance = 3.8;
+    controls.maxDistance = 12.0;
     controls.target.set(0, 0.22, 0);
     controls.autoRotate = options && options.autoRotate !== undefined ? options.autoRotate : true;
     controls.autoRotateSpeed = 1.15;
